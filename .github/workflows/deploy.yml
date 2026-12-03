@@ -17,9 +17,9 @@ jobs:
       - name: Deploy via ssh
         uses: appleboy/ssh-action@1.0.3
         with:
-          host: ${{ secret.SSH_HOST }}
+          host: ${{ secrets.SSH_HOST }}
           username: ismail
-          key: ${{ secret.SSH_KEY }}
+          key: ${{ secrets.SSH_KEY }}
           script:
             cd /home/ismail/ticket-sim
             git pull
