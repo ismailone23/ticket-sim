@@ -19,10 +19,14 @@ FROM node:${NODE_VERSION}-slim AS runtime
 WORKDIR /app
 
 ENV NODE_ENV=production
+ENV PORT=5000
+ENV HOSTNAME=0.0.0.0
+
+RUN npm install -g pnpm@11.25.0
 
 COPY --from=build --chown=node:node /out/web ./
 
 USER node
 EXPOSE 5000
 
-CMD ["pnpm", "start"]
+CMD ["pnpm", "start", "--hostname", "0.0.0.0", "--port", "5000"]
