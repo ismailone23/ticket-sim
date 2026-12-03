@@ -25,4 +25,4 @@ COPY --from=build --chown=node:node /out/web ./
 USER node
 EXPOSE 5000
 
-CMD ["npm", "start"]
+CMD ["pnpm", "start"]

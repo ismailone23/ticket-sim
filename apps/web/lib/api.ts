@@ -1,6 +1,6 @@
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5030";
-const BASE = `${API_URL}/api/journey/ticket`;
+const BASE = `${API_URL}/journey/ticket`;
 
 // validation failures arrive as a zod error whose message is a JSON list of issues
 export const errorText = (e: unknown): string => {
