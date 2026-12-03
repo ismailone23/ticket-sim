@@ -10,8 +10,8 @@ services:
       DATABASE_URL: postgres://tickets:tickets@postgres:5432/tickets
       REDIS_URL: redis://redis:6379
     restart: unless-stopped
-    ports: 
-      - "5030:5030"
+    expose:
+    - "5030"
     networks:
       - app_network
 
@@ -25,8 +25,8 @@ services:
       - NEXT_PUBLIC_API_URL=http://api:5030
 
     restart: unless-stopped
-    ports:
-      - "5000:5000"
+    expose:
+    - "5000"
     networks:
       - app_network
 
