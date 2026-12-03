@@ -1,0 +1,26 @@
+# have to define
+name: ticket-sim
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy via ssh
+        uses: appleboy/ssh-action@1.0.3
+        with:
+          host: ${{ secret.SSH_HOST }}
+          username: ismail
+          key: ${{ secret.SSH_KEY }}
+          script:
+            cd /home/ismail/ticket-sim
+            git pull
+            docker compose up -d --build

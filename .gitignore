@@ -39,3 +39,5 @@ yarn-error.log*
 
 # load-test sessions (real cookies)
 load/users.json
+
+.ssh*
