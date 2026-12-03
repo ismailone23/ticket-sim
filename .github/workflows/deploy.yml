@@ -10,7 +10,7 @@ jobs:
     runs-on: self-hosted
 
     steps:
-      - name: Deploy
+      - name: Deploy on server
         run: |
           cd /home/ismail/ticket-sim
           git pull origin main
