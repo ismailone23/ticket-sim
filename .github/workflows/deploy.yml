@@ -1,10 +1,13 @@
-# have to define
+
 name: ticket-sim
 
 on:
   push:
     branches:
       - main
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
@@ -13,9 +16,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-        
-      - name: Deploy
-        run: |
-          cd /home/ismail/ticket-sim
-          git pull
-          docker compose up -d --build
+
+      - name: Deploy with Docker
+        run: docker compose up -d --build
