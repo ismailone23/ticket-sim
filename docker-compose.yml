@@ -10,10 +10,11 @@ services:
       DATABASE_URL: postgres://tickets:tickets@postgres:5432/tickets
       REDIS_URL: redis://redis:6379
     restart: unless-stopped
-    expose:
-    - "5030"
     networks:
       - app_network
+    depends_on:
+      - postgres
+      - redis
 
   web:
     build:
@@ -21,52 +22,44 @@ services:
       dockerfile: ./apps/web/Dockerfile
     env_file:
       - .env
-    environment:
-      - NEXT_PUBLIC_API_URL=http://api:5030
-
     restart: unless-stopped
-    expose:
-    - "5000"
     networks:
       - app_network
 
-  
   postgres:
     image: postgres:17
     environment:
       POSTGRES_USER: tickets
       POSTGRES_PASSWORD: tickets
       POSTGRES_DB: tickets
-    # 8 API workers x 20 pool connections = 160; the default 100 fails under load
     command: postgres -c max_connections=300
-    ports:
-      - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
     networks:
       - app_network
 
   redis:
     image: redis:7
-    ports:
-      - "127.0.0.1:6380:6379"
+    restart: unless-stopped
     networks:
       - app_network
 
   nginx:
     image: nginx:1.27-alpine
     ports:
-    - "127.0.0.1:8081:80"
+      - "127.0.0.1:8081:80"
     volumes:
       - ./load/nginx.conf:/etc/nginx/nginx.conf:ro
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
     networks:
       - app_network
+    depends_on:
+      - web
+      - api
 
 volumes:
   pgdata:
-
 
 networks:
   app_network:
